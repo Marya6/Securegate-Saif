@@ -1,0 +1,5 @@
+comparison,p_raw,p_Holm
+NB effective gate-inference accuracy: randomized vs baseline,0.00365447998046875,0.0073089599609375
+Logistic effective gate-inference accuracy: randomized vs baseline,0.3316386396743243,0.3316386396743243
+S_L LER: randomized PyMatching vs baseline PyMatching,8.695454033787863e-05,0.0003478181613515145
+S_L LER: randomized hybrid vs randomized PyMatching,0.0005114947656167444,0.0015344842968502332

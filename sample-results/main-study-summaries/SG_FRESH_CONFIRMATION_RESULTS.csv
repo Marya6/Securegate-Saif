@@ -1,0 +1,4 @@
+quota_percent,frozen_threshold,confirmation_shots,confirmation_disagreements,actual_overrides,override_fraction_percent,corrected_PM_errors,introduced_errors,net_errors_saved,PM_LER_percent,combined_LER_percent,LER_change_percentage_points,paired_exact_p,Holm_adjusted_p
+1.0,0.9997729063034058,500000,3505,91,0.0182,74,17,57,0.1168,0.1054,-0.0114,5.967040297983253e-10,1.1934080595966506e-09
+2.0,0.9991649985313416,500000,3505,126,0.0252,99,27,72,0.1168,0.1024,-0.0144,3.736244381105123e-11,1.120873314331537e-10
+5.0,0.9919998645782471,500000,3505,229,0.0458,153,76,77,0.1168,0.1014,-0.0154,2.006309982706103e-07,2.006309982706103e-07
