@@ -247,6 +247,10 @@ The findings should be interpreted within each study's design. The H/S inference
 
 All reported findings are numerical results from the documented simulation configurations. Generalization to other code distances, circuit families, noise regimes, decoder architectures, and physical hardware remains an important direction for further validation. The project does not claim a formal information-theoretic privacy bound or a cryptographic security guarantee.
 
+### Code & Jupyter Notebooks
+
+The source code and Jupyter notebooks developed for this research are not publicly available. Access may be considered upon request for research evaluation purposes.
+
 ## References
 
 1. Shashvat Shukla, Dan E. Browne, and Shin Nishio, “Anticipating Decoder Side-channel Attacks in Fault-tolerant Quantum Computers,” arXiv:2607.12174 (2026).
