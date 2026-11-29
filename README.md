@@ -6,7 +6,8 @@ SecureGate investigates gate-fingerprint leakage in fault-tolerant quantum circu
 
 > **Project scope and contribution.** SecureGate brings together two complementary numerical studies on an unrotated distance-5 CSS surface-code patch: logical-gate identity inference (\(H_L\) versus \(S_L\)) and chronological-order inference for matched five-gate circuits. It develops and validates a Pauli-frame-derived detector-mask channel, then quantifies its impact on inference and decoding metrics. The findings provide a simulation-based proof of concept for gate-fingerprint leakage and its software-level mitigation under the circuit, noise, attacker, and decoder settings documented below. Extension to other code distances, broader noise models, and physical hardware is a natural next stage of evaluation.
 
-> **Code availability:** The complete source code and Jupyter notebooks are not included in this public repository. Access may be considered upon request for research evaluation purposes.
+
+**Code availability:** The complete source code and Jupyter notebooks are not included in this public repository. Access may be considered upon request for research evaluation purposes.
 
 
 ## Interactive Results Dashboard
