@@ -195,32 +195,11 @@ The increase was approximately +0.0297 percentage points, with Holm-adjusted \(p
 
 ---
 
-## Additional validation and inference analyses
+## Additional validation 
 
 ### Pauli-frame propagation and mask validation
 
 The propagation workflow derives detector masks from virtual \(X\), \(Y\), and \(Z\) cases on data qubits. The mask library is checked against direct Pauli-injection reference circuits under noiseless and noisy conditions. For the multi-gate study, the saved Phase 5.3 validation table records 123 cases per sequence across all three sequences, with no detector-mask or applicable observable-offset mismatches in the listed checks. This establishes a validated mapping between the propagated Pauli-frame cases and their detector-record transformations for the tested circuits.
-
-### Bounded exact-inference analysis
-
-`SecureGate_Bounded_Exact_ML_Feasibility.ipynb` implements XOR-state dynamic programming to calculate exact detector-pattern probability mass functions (PMFs) from the extracted detector error model (DEM) for selected detector windows up to 20 detector bits. The dynamic-programming implementation was checked against independent enumeration and PMF-normalization tests; the reported reproducibility differences were on the order of \(10^{-15}\) to \(4\times10^{-15}\).
-
-For the 20-detector window, the model-based likelihood discriminator produced:
-
-| Metric | Baseline PMFs | Randomized PMFs (\(\alpha=0.10\)) |
-|---|---:|---:|
-| Balanced accuracy | 56.6336% | 56.4789% |
-| Model-implied ROC-AUC | 61.4378% | 61.0616% |
-| Total-variation distance | 0.132672 | 0.129577 |
-
-These are exact likelihood results for the selected detector window under the extracted DEM and its independent-mechanism model. This provides a bounded exact-inference benchmark that complements the fitted NB/LR/HGB attacker evaluations. The full-detector section below separately characterizes the structure and computational cost of the complete H/S detector models; it does not report a 100-detector exact-likelihood result.
-
-### Full 100-detector factor-graph feasibility audit
-
-`SecureGate_Full100_Detector_FactorGraph_Audit..ipynb` analyzes the full H/S detector error models as parity-constrained factor graphs and quantifies the complexity of conventional dense variable elimination for the recorded elimination orderings. The corrected induced widths are 374 for \(H_L\) and 323 for \(S_L\). Under dense float64 storage, the corresponding largest-factor estimates are approximately \(3.078\times10^{113}\) bytes and \(1.367\times10^{98}\) bytes, respectively.
-
-This audit supplies a quantitative structural baseline for the complete detector models and motivates structure-preserving exact-inference approaches that retain the XOR/parity structure. The memory figures are theoretical dense-factor estimates for the audited orderings, not measured RAM use and not a conclusion about every possible exact-inference algorithm.
-
 
 The repository is research-notebook-led, with saved circuits, datasets, analysis outputs, and supporting implementation modules.
 
@@ -246,7 +225,7 @@ SecureGate provides a connected set of simulation results and research artifacts
 4. **A measured leakage–reliability trade-off:** the experiments quantify how randomization changes attacker metrics and logical error rates, while a frozen CNN selective override recovers part of the H/S decoding penalty in the evaluated \(S_L\) path.
 5. **Research documentation and selected computational results:** the public repository provides scientific documentation, an interactive results dashboard, and selected aggregate findings. The complete research notebooks, raw experimental datasets, model checkpoints, and internal implementation artifacts are not included in this public release.
    
-The findings should be interpreted within each study's design. The H/S inference analysis uses 100 detector features and its \(S_L\) decoder evaluation uses PyMatching with a CNN selective override; the multi-gate analysis uses 260 detector features and BP+OSD. Their LER values therefore describe different decoder configurations and are not direct head-to-head comparisons. For multi-gate order inference, the cross-dataset signal is statistically reproducible but modest in absolute accuracy. For exact inference, the PMFs are exact for the selected detector windows and stated DEM model, while the full-detector factor-graph work is a structural feasibility audit for the dense elimination approach examined.
+The findings should be interpreted within each study's design. The H/S inference analysis uses 100 detector features and its \(S_L\) decoder evaluation uses PyMatching with a CNN selective override; the multi-gate analysis uses 260 detector features and BP+OSD. Their LER values therefore describe different decoder configurations and are not direct head-to-head comparisons. For multi-gate order inference, the cross-dataset signal is statistically reproducible but modest in absolute accuracy. 
 
 All reported findings are numerical results from the documented simulation configurations. Generalization to other code distances, circuit families, noise regimes, decoder architectures, and physical hardware remains an important direction for further validation. The project does not claim a formal information-theoretic privacy bound or a cryptographic security guarantee.
 
